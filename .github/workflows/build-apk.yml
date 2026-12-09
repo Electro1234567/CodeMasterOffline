@@ -1,3 +1,4 @@
+
 name: Build CodeMaster APK
 
 on:
@@ -17,16 +18,24 @@ jobs:
           mkdir extracted
           unzip -q CodeMasterOffline_Android_Project_v1_1.zip -d extracted
           PROJECT_DIR=$(find extracted -type f \( -name settings.gradle -o -name settings.gradle.kts \) -print -quit | xargs dirname)
+          if [ -z "$PROJECT_DIR" ]; then
+            echo "Gradle project not found"
+            exit 1
+          fi
           echo "PROJECT_DIR=$PROJECT_DIR" >> $GITHUB_ENV
 
-      - name: Fix JVM target
-        run: |
-          FILE="$PROJECT_DIR/app/build.gradle"
-          sed -i 's/VERSION_1_8/VERSION_17/g' "$FILE"
+      - name: Set up Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "17"
+
+      - name: Fix Java target
+        run: |
+          FILE="$PROJECT_DIR/app/build.gradle"
+          if [ -f "$FILE" ]; then
+            sed -i 's/VERSION_1_8/VERSION_17/g' "$FILE"
+          fi
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -42,4 +51,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: CodeMaster-APK
-          path: "**/build/outputs/apk/debug/*.apk"
+          path: "extracted/**/build/outputs/apk/debug/*.apk"
