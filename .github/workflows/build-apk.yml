@@ -16,7 +16,7 @@ jobs:
       - name: Unpack project
         run: |
           mkdir extracted
-          unzip -q CodeMasterOffline_Android_Project_v1_1.zip -d extracted
+          unzip -q CodeMasterOffline_Android_Project_v1_1 (1).zip -d extracted
           PROJECT_DIR=$(find extracted -type f \( -name settings.gradle -o -name settings.gradle.kts \) -print -quit | xargs dirname)
           if [ -z "$PROJECT_DIR" ]; then
             echo "Gradle project not found"
