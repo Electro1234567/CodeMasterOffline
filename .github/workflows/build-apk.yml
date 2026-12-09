@@ -19,7 +19,10 @@ jobs:
           PROJECT_DIR=$(find extracted -type f \( -name settings.gradle -o -name settings.gradle.kts \) -print -quit | xargs dirname)
           echo "PROJECT_DIR=$PROJECT_DIR" >> $GITHUB_ENV
 
-      - name: Set up Java
+      - name: Fix JVM target
+        run: |
+          FILE="$PROJECT_DIR/app/build.gradle"
+          sed -i 's/VERSION_1_8/VERSION_17/g' "$FILE"
         uses: actions/setup-java@v4
         with:
           distribution: temurin
