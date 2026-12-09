@@ -32,10 +32,8 @@ jobs:
 
       - name: Fix Java target
         run: |
-          FILE="$PROJECT_DIR/app/build.gradle"
-          if [ -f "$FILE" ]; then
-            sed -i 's/VERSION_1_8/VERSION_17/g' "$FILE"
-          fi
+          find "$PROJECT_DIR" -type f \( -name "*.gradle" -o -name "*.gradle.kts" \) -exec sed -i 's/VERSION_1_8/VERSION_17/g' {} +
+          find "$PROJECT_DIR" -type f \( -name "*.gradle" -o -name "*.gradle.kts" \) -exec sed -i 's/"1.8"/"17"/g' {} +
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
